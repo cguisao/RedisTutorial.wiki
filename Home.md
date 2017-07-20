@@ -1,12 +1,9 @@
-Welcome to the RedisTutorial wiki!
-
-
 ******* Redis Tutorial *********
 Author: Carlos Guisao
 ********************************
 
 1. Set up the web config file
-  a. Add the following two lines of code in the <appSettings> xml tag
+  a. Add the following two lines of code in the '<appSettings>' xml tag
     `<add key="IsClusterEnabled" value="True" />
     <add key="aspnet:UseHostHeaderForRequestUrl" value="True" /> `
   b. Replace the <sessionState> <Providers> <add name> to the following:
