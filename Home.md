@@ -35,3 +35,79 @@ VALUES
 (@appId, @appName)
 END
 RETURN 0`
+
+4. Open the Redis config file and replace it with the following:
+
+`################################ GENERAL  #####################################`
+`port 6379`
+`tcp-backlog 511`
+`bind 127.0.0.1`
+`timeout 0`
+`tcp-keepalive 60`
+`loglevel verbose`
+`logfile "logs/redis_log.txt"`
+`syslog-enabled no`
+`databases 16`
+`################################ SNAPSHOTTING  ################################`
+`save 900 1`
+`save 300 10`
+`save 60 10000`
+`stop-writes-on-bgsave-error no`
+`rdbcompression yes`
+`rdbchecksum yes`
+`dbfilename redis_db.rdb`
+`dir ./`
+`################################# REPLICATION #################################`
+`slave-serve-stale-data yes`
+`slave-read-only yes`
+`repl-diskless-sync no`
+`repl-diskless-sync-delay 5`
+`# repl-ping-slave-period 10`
+`# repl-timeout 60`
+`repl-disable-tcp-nodelay no`
+`# repl-backlog-size 1mb`
+`# repl-backlog-ttl 3600`
+`slave-priority 100`
+`# min-slaves-max-lag is set to 10.`
+`################################## SECURITY ###################################`
+`# requirepass foobared`
+`################################### LIMITS ####################################`
+`maxclients 10000`
+`maxheap 150mb`
+`# persistence-available [(yes)|no]`
+`maxmemory 100mb`
+`maxmemory-policy volatile-ttl`
+`maxmemory-samples 3`
+`############################## APPEND ONLY MODE ###############################`
+`appendonly no`
+`appendfilename "appendonly.aof"`
+`appendfsync everysec`
+`no-appendfsync-on-rewrite no`
+`auto-aof-rewrite-percentage 100`
+`auto-aof-rewrite-min-size 64mb`
+`aof-load-truncated yes`
+`################################ LUA SCRIPTING  ###############################`
+`lua-time-limit 5000`
+`################################## SLOW LOG ###################################`
+`slowlog-log-slower-than 10000`
+`slowlog-max-len 128`
+`################################ LATENCY MONITOR ##############################`
+`latency-monitor-threshold 0`
+`############################# Event notification ##############################`
+`notify-keyspace-events ""`
+`############################### ADVANCED CONFIG ###############################`
+`hash-max-ziplist-entries 512`
+`hash-max-ziplist-value 64`
+`list-max-ziplist-entries 512`
+`list-max-ziplist-value 64`
+`set-max-intset-entries 512`
+`zset-max-ziplist-entries 128`
+`zset-max-ziplist-value 64`
+`hll-sparse-max-bytes 3000`
+`activerehashing yes`
+`client-output-buffer-limit normal 0 0 0`
+`client-output-buffer-limit slave 256mb 64mb 60`
+`client-output-buffer-limit pubsub 32mb 8mb 60`
+`hz 10`
+`aof-rewrite-incremental-fsync yes`
+
