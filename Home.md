@@ -114,28 +114,3 @@ RETURN 0`
 5. Go to the Redis folder in the command line and run this line of code:
 
 `redis-server.exe`
-
-6. When you run it, you should see the following:
-
-[12600] 20 Jul 14:13:35.347 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server.exe /path/to/redis.conf
-                _._
-           _.-``__ ''-._
-      _.-``    `.  `_.  ''-._           Redis 2.8.2101 (00000000/0) 64 bit
-  .-`` .-```.  ```\/    _.,_ ''-._
- (    '      ,       .-`  | `,    )     Running in stand alone mode
- |`-._`-...-` __...-.``-._|'` _.-'|     Port: 6379
- |    `-._   `._    /     _.-'    |     PID: 12600
-  `-._    `-._  `-./  _.-'    _.-'
- |`-._`-._    `-.__.-'    _.-'_.-'|
- |    `-._`-._        _.-'_.-'    |           http://redis.io
-  `-._    `-._`-.__.-'_.-'    _.-'
- |`-._`-._    `-.__.-'    _.-'_.-'|
- |    `-._`-._        _.-'_.-'    |
-  `-._    `-._`-.__.-'_.-'    _.-'
-      `-._    `-.__.-'    _.-'
-          `-._        _.-'
-              `-.__.-'
-
-[12600] 20 Jul 14:13:35.351 # Server started, Redis version 2.8.2101
-[12600] 20 Jul 14:13:35.352 * DB loaded from disk: 0.000 seconds
-[12600] 20 Jul 14:13:35.352 * The server is now ready to accept connections on port 6379
