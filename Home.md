@@ -19,19 +19,19 @@ Author: Carlos Guisao
 
 `set ANSI_NULLS ON`
 `set QUOTED_IDENTIFIER OFF`
-`GO`
-`ALTER PROCEDURE [dbo].[TempGetAppID]`
-`@appName tAppName,`
-`@appId int OUTPUT`
-`AS`
-`SET @appName = LOWER('Global Session State Application')`
-`SET @appId = 1`
-`SELECT @appId = AppId`
-`FROM [ASPNET Session State].dbo.ASPStateTempApplications`
-`WHERE AppId = 1`
-`IF @appId IS NULL BEGIN`
-        `INSERT [ASPNET Session State].dbo.ASPStateTempApplications`
-`VALUES`
-`(@appId, @appName)`
-`END`
-`RETURN 0`
+`GO
+ALTER PROCEDURE [dbo].[TempGetAppID]
+@appName tAppName,
+@appId int OUTPUT
+AS
+SET @appName = LOWER('Global Session State Application')
+SET @appId = 1
+SELECT @appId = AppId
+FROM [ASPNET Session State].dbo.ASPStateTempApplications
+WHERE AppId = 1
+IF @appId IS NULL BEGIN
+        INSERT [ASPNET Session State].dbo.ASPStateTempApplications
+VALUES
+(@appId, @appName)
+END
+RETURN 0`
